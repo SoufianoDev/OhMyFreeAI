@@ -2671,3 +2671,43 @@ The exact code/test head is still not fully CI-verified. In particular, the main
 - This connector execution has no attached logged-in Linux or Windows desktop, no self-hosted runner and no live Google Colab Free runtime. No real-host, WebKit sandbox, WebView2, filesystem-provider or live Colab/model/SSE test was run or claimed. GitHub Actions/Xvfb/container checks do not replace these tests.
 - Existing Restore journal/transaction/recovery components remain isolated and unwired. No new Durable Restore Journal integration, startup recovery, Wails/GUI/CLI Restore entry point or Restore UI was started. Restore remains disabled pending both host/provider gates.
 - No `main` modification, merge or force-push occurred. No new CI run was triggered because this checkpoint changes planning files only and uses `[skip ci]`.
+
+
+## Scheduled continuation: 2026-11-29T14:13Z
+
+### Requested historical Root CI
+
+- Re-fetched [Root CI #42419106009](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/42419106009) through the GitHub connector. GitHub reports run number 185, branch `foundation/bootstrap`, commit `f5396ee592b9b9756779f67aeabd6d7167520c40`, `completed/success`.
+- Ubuntu job `128543483467` and Windows job `128543483323` both completed successfully. The current jobs endpoint returns 18 successful step objects for each job.
+- Fetched both complete decoded logs again: Ubuntu 32,250 characters; Windows 33,346 characters. Both report Go vet/tests/build success and Python 15/15. Neither contains `FAIL`, `##[error]`, fatal/panic markers or non-zero process-exit markers. The historical run was already complete; no retry was needed.
+
+### Latest branch Root CI
+
+- Queried the branch-filtered Actions collection (100 most recent returned records). The latest Root CI is [#45413656706, run 497](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/45413656706), created 2026-11-24T14:24:02Z on code/test head `8b498f4d62ee14af5569ccde2aabba1bee20ed68`; status `completed`, conclusion `success`.
+- Ubuntu job `138513900926` and Windows job `138513900229` both succeeded. Each returned 20 step objects. Ubuntu passed Go vet/tests, race detector and build; Windows passed all applicable checks and skipped only the Linux-specific race step. Python passed 27/27 on both platforms. Architecture checks and the 48-file local Markdown link check passed.
+- Fetched both complete logs again: Ubuntu 38,137 characters; Windows 36,961 characters. No `FAIL`, `##[error]`, fatal or non-zero process-exit markers were found.
+- The current branch tip before this checkpoint was `1de4ecd857daad91d49b16a41edd39540333e507`. Compare from tested code/test head `8b498f4` reports 8 commits ahead / 0 behind; the only changed paths are this plan's `progress.md` and `task_plan.md`. No production source or test changed after the tested head, so the existing CI remains applicable to the unchanged code/test tree. No redundant CI run was launched.
+- Read-only comparison with `main` (`a1b12fbe5dd854c4619463eb1c7cccc0bd951941`) reports 998 commits ahead / 0 behind. The open-PR query returned none; no queued/in-progress run appeared in the 100 returned branch runs.
+
+### Historical Root CI failures reviewed
+
+- Inspected the failed jobs and decoded logs for Root CI runs [44473206705](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/44473206705), [44473684482](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/44473684482) and [44474211192](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/44474211192).
+- Run `44473206705` failed both platforms at the Markdown link check because `task_plan.md` used the too-shallow relative target `../docs/architecture/DESKTOP_BUILD.md`; the correct path from the nested planning directory is `../../docs/architecture/DESKTOP_BUILD.md`.
+- Runs `44473684482` and `44474211192` failed both platforms in `test_resolves_links_from_nested_planning_documents`. The fixture encoded a literal backslash-`n`, so both links appeared on line 1 and the line-2 assertion failed. The final correction constructs line breaks with `chr(10)`.
+- Verified the correction in commit [e41d41f](https://github.com/SoufianoDev/OhMyFreeAI/commit/e41d41fcfc4c5cd227d5f7901f1c790a2db92f38) and exact follow-up Root CI [44474684299](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/44474684299): Ubuntu and Windows 2/2 succeeded, Python 23/23 on both, and the 48-file Markdown link check passed. The latest run 497 remains green. These historical failures are resolved; no current failure requires a code change.
+
+### StoreController and integration re-review
+
+- Re-read StoreController blob `3d5fd9d2cfc7e22949799a776107debea7533acc` and all 16 test functions in blob `d105e4ee2a9dd6c91f6c5e69cbc719e1800df6cf`.
+- Confirmed `WithShared` holds and releases its lease around the entire callback; `WithExclusive` drains shared users, publishes only the returned safe Store and fails closed on nil/panic; `Close` takes the exclusive lease, drains active operations and removes the Store after closing its pool.
+- The replacement test proves a post-replacement shared operation sees the new Store, not the stale one. The close test proves active leases drain and future leases are rejected. The API contract still requires callers not to retain the callback's `*Store` beyond the lease; Go cannot mechanically prevent a deliberate pointer escape.
+- Re-read Wails composition root blob `edceedbfcfc0c94ad6ccf70453adf95fc07c5728`, AppService blob `88a3274d7b1a55dc9ddf1d5bfe6582e166b5ad81`, ConfigRepository blob `3054e0fe76a6d7331e714215b0925e478a4da5c3`, backup archive blob `1c76a0c7e6d6dcf20c9a74ae32a87a9a8aa859ed` and archive drain test blob `bf81900a22d4b3b6dc8ff968d368addaac19daba`.
+- Confirmed the requested integration is complete: Wails creates one application-lifetime Controller after opening/migrating the Store; AppService retains it; Controller implements ConfigRepository Load/Save under shared leases; backup uses one shared lease through archive creation, verification and publication; shutdown drains/closes through the Controller. `TestManagerCreateWithStoreControllerDrainsBeforeClose` verifies Close waits at the archive-publication barrier.
+- No production source was changed and no local test command was run in this connector-only continuation.
+
+### Next gate and safety
+
+- The next planned stage remains real-host qualification: Linux in a normal logged-in GNOME/Wayland session with WebKit sandbox enabled and filesystem tests on the actual application-state volume; then Windows as a normal user with WebView2, fixed local NTFS and persistent ACL evidence. Follow `docs/architecture/DESKTOP_BUILD.md`.
+- No logged-in Linux/Windows desktop, self-hosted runner or live Google Colab Free runtime is attached to this execution. No host, WebKit sandbox, WebView2, actual filesystem-provider or live Colab/model/SSE test was run or claimed. GitHub Actions/Xvfb/container results are not substitutes.
+- Existing Restore journal/transaction/recovery components remain isolated and unwired. No startup recovery, new Durable Restore Journal integration, Wails/GUI/CLI Restore entry point or Restore UI was started. Restore remains disabled pending both host/provider gates.
+- No `main` modification, merge or force-push occurred.
