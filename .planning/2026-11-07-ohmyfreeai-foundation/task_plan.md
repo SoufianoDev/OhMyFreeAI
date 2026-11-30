@@ -6,16 +6,14 @@ Establish the verified architectural, repository, developer-tooling, and applica
 
 ## Next Step
 
-**Latest verified repository checkpoint — 2026-11-29 14:13 UTC:**
+**Latest verified repository checkpoint — 2026-11-30 14:07 UTC:**
 
-- Requested historical Root CI [#42419106009](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/42419106009) is `completed/success` on `foundation/bootstrap`, commit `f5396ee592b9b9756779f67aeabd6d7167520c40`. Ubuntu `128543483467` and Windows `128543483323` both passed all 18 returned step objects. Both complete logs were re-fetched (32,250 and 33,346 characters); Go vet/tests/build succeeded, Python passed 15/15 per OS, and no failure/non-zero exit markers were found.
-- Latest branch Root CI is [#45413656706, run 497](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/45413656706), on code/test head `8b498f4d62ee14af5569ccde2aabba1bee20ed68`, created 2026-11-24T14:24:02Z. Ubuntu `138513900926` and Windows `138513900229` both completed successfully. Each returned 20 step objects; Ubuntu passed the race detector, Windows skipped only that Linux-specific step, and Python passed 27/27 on both. Full logs (38,137 and 36,961 characters) were inspected without failure markers.
-- Re-inspected historical failed Root CI runs `44473206705`, `44473684482` and `44474211192`. The first exposed a too-shallow nested Markdown link; the next two exposed a test fixture that wrote literal backslash-`n` instead of a line break. The path and fixture corrections are present by commit [e41d41f](https://github.com/SoufianoDev/OhMyFreeAI/commit/e41d41fcfc4c5cd227d5f7901f1c790a2db92f38); exact follow-up run [44474684299](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/44474684299) passed Ubuntu/Windows 2/2, Python 23/23 on both and the 48-file Markdown check. The latest run 497 is also green; no current failure needs repair.
-- Branch tip before this planning checkpoint was `1de4ecd857daad91d49b16a41edd39540333e507`. Compare from tested code/test head `8b498f4` reports 8 commits ahead / 0 behind, with only `progress.md` and `task_plan.md` changed. No production source or tests changed after the tested code head; the existing CI therefore covers the unchanged code/test tree and no redundant run was launched.
-- Read-only comparison against `main` (`a1b12fbe5dd854c4619463eb1c7cccc0bd951941`) reports 998 commits ahead / 0 behind. No open PRs or queued/in-progress runs were returned.
-- Re-read StoreController blob `3d5fd9d2cfc7e22949799a776107debea7533acc` and all 16 tests in blob `d105e4ee2a9dd6c91f6c5e69cbc719e1800df6cf`. Confirmed shared/exclusive leases, writer preference, cancellation, replacement publication, post-replacement stale-Store rejection, Close drain/post-close rejection, fail-closed nil/panic handling, panic-safe lease release, concurrent stress and Config Load/Save drain.
-- Re-read Wails composition root blob `edceedbfcfc0c94ad6ccf70453adf95fc07c5728`, AppService blob `88a3274d7b1a55dc9ddf1d5bfe6582e166b5ad81`, ConfigRepository blob `3054e0fe76a6d7331e714215b0925e478a4da5c3`, backup archive blob `1c76a0c7e6d6dcf20c9a74ae32a87a9a8aa859ed` and backup drain test blob `bf81900a22d4b3b6dc8ff968d368addaac19daba`. The requested integration is complete: one Wails-lifetime Controller, AppService retains it, config Load/Save use Controller shared leases, backup holds a shared lease through archive verification/publication, and shutdown drains/closes through Controller.
- 
+- Requested historical Root CI [#42419106009](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/42419106009) is `completed/success` on `foundation/bootstrap`, exact commit `f5396ee592b9b9756779f67aeabd6d7167520c40`. Ubuntu `128543483467` and Windows `128543483323` both passed all 18 returned step objects. Complete logs (32,250 and 33,346 characters) were re-fetched; Go vet/tests/build, JavaScript syntax and architecture checks passed; Python passed 15/15 on each OS; no failure or non-zero exit markers were found.
+- Latest branch Root CI returned by the branch-filtered Actions collection is [#45413656706, run 497](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/45413656706), on code/test head `8b498f4d62ee14af5569ccde2aabba1bee20ed68`, created 2026-11-24T14:24:02Z. Ubuntu `138513900926` and Windows `138513900229` both succeeded. Each returned 20 step objects; Ubuntu race detection passed, Windows skipped only that Linux-specific step, and Python passed 27/27 on both. Full logs (38,137 and 36,961 characters) were inspected without failure markers.
+- Current branch tip is `fa7f55117650c581c97b512304eaae2e7e77ca99`. Compare from tested code/test head `8b498f4` reports 9 commits ahead / 0 behind; only `progress.md` and `task_plan.md` changed. Compare with `main` reports 999 ahead / 0 behind. No production source or tests changed after the tested code head, so no redundant CI run was launched.
+- Re-read StoreController and all 16 tests, Wails composition root, AppService, configuration service, backup archive and archive-publication drain test. The requested integration is already complete: one application-lifetime Wails Controller, AppService retains it, Config Load/Save use shared leases, backup holds its shared lease through archive verification/publication, and shutdown drains/closes through the Controller. No duplicate production implementation is needed.
+- No local test command or real-host test was run in this connector-only continuation. The next gate remains real Linux GNOME/Wayland + WebKit sandbox qualification and Windows WebView2 + fixed-local-NTFS/ACL qualification using `DESKTOP_BUILD.md`. No desktop host, self-hosted runner or live Google Colab Free runtime is attached. GitHub Actions/Xvfb/container checks do not replace host qualification.
+
 **Next release gate — real-host qualification:**
 
 1. Run the Linux desktop procedure in a normal logged-in GNOME/Wayland session with WebKit sandbox enabled; capture namespaces and Seccomp evidence.
@@ -811,3 +809,34 @@ Code/test commit: [e65497f](https://github.com/SoufianoDev/OhMyFreeAI/commit/e65
 - [ ] Run real-host Linux GNOME/Wayland + WebKit sandbox qualification and actual state-filesystem tests.
 - [ ] Run real-host Windows WebView2 + NTFS/ACL qualification and actual state-filesystem tests.
 - Keep Restore journal/recovery components isolated and all Restore entry points disabled until both host/provider gates pass. No desktop hosts or live Colab Free runtime are attached to this execution; no host test is claimed.
+
+
+## Scheduled continuation: 2026-11-30T14:07Z
+
+### Requested historical Root CI
+
+- Re-fetched [Root CI #42419106009](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/42419106009) through the GitHub connector. Run metadata confirms run number 185, branch `foundation/bootstrap`, exact commit `f5396ee592b9b9756779f67aeabd6d7167520c40`, status `completed`, conclusion `success`.
+- Ubuntu job `128543483467` and Windows job `128543483323` both completed successfully. The jobs endpoint returned **18 successful step objects per job** (step numbers 1–13 and 23–27).
+- Re-fetched both complete decoded logs: Ubuntu **32,250 characters**, Windows **33,346 characters**. Go vet, Go tests and Go build succeeded; Python reported **15 tests** on each platform; JavaScript syntax and architecture checks succeeded. Neither log contained `FAIL`, `##[error]`, fatal/panic markers or non-zero process-exit markers. The requested run was already complete; no retry was needed.
+
+### Latest Root CI and exact branch state
+
+- Queried the branch-filtered Actions run collection. The latest Root CI returned for `foundation/bootstrap` is [#45413656706, run 497](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/45413656706), created 2026-11-24T14:24:02Z on exact code/test head `8b498f4d62ee14af5569ccde2aabba1bee20ed68`; status `completed/success`.
+- Ubuntu job `138513900926` and Windows job `138513900229` both succeeded. Each returned **20 step objects**. Ubuntu passed Go vet/tests, `go test -race ./...`, build, Python **27/27**, frontend syntax, architecture checks and the 48-file local Markdown link check. Windows passed all applicable checks and skipped only the Linux-specific race-detector step.
+- Re-fetched both full job logs: Ubuntu **38,137 characters**, Windows **36,961 characters**. No `FAIL`, `##[error]`, fatal/panic or non-zero process-exit markers were found.
+- Compared tested code/test head `8b498f4` with `foundation/bootstrap`: **9 commits ahead / 0 behind**; the only changed paths are this plan's `progress.md` and `task_plan.md`. The branch tip is confirmed as `fa7f55117650c581c97b512304eaae2e7e77ca99` (compare reports identical refs). No production source or test changed after the successful Root CI head.
+- Compared `foundation/bootstrap` with `main`: **999 commits ahead / 0 behind**. No main ref was modified. No new CI run was triggered because the post-CI commits are planning-only.
+
+### StoreController and integration review
+
+- Re-read `internal/infrastructure/sqlite/store_controller.go` (blob `3d5fd9d2cfc7e22949799a776107debea7533acc`) and `store_controller_test.go` (blob `d105e4ee2a9dd6c91f6c5e69cbc719e1800df6cf`). All **16** controller tests are present: shared/exclusive drain, writer preference, cancellation, nil Store rejection, replacement under an exclusive lease, close/drain and post-close rejection, verified replacement on operation failure, fail-closed nil/panic behavior, panic-safe lease release, concurrent stress, Config round-trip, and Config Load/Save drain.
+- Re-read Wails composition root (blob `edceedbfcfc0c94ad6ccf70453adf95fc07c5728`), AppService (blob `88a3274d7b1a55dc9ddf1d5bfe6582e166b5ad81`), config service (blob `89f7f71c25bc88d251721d535860ef36587d87ad`), backup archive (blob `1c76a0c7e6d6dcf20c9a74ae32a87a9a8aa859ed`) and backup drain test (blob `bf81900a22d4b3b6dc8ff968d368addaac19daba`).
+- Confirmed the requested integration is already complete: Wails creates one application-lifetime Controller after opening/migrating the Store; AppService retains it; Config Load/Save use Controller-backed shared leases; backup holds a shared lease through archive creation, verification and publication; shutdown drains/closes through the Controller. `TestManagerCreateWithStoreControllerDrainsBeforeClose` verifies that Close waits at the archive-publication barrier.
+- No production source or tests were changed. No local test command was run in this connector-only continuation; the test evidence cited above comes from the linked GitHub Actions logs.
+
+### Next gate and safety
+
+- The next planned stage remains real-host qualification per `docs/architecture/DESKTOP_BUILD.md`: Linux in an ordinary logged-in GNOME/Wayland session with WebKit sandbox enabled and tests on the actual application-state filesystem; then Windows as a normal user with WebView2, fixed local NTFS and persistent ACL evidence.
+- No logged-in Linux/Windows desktop, self-hosted runner or live Google Colab Free runtime is attached to this execution. No real-host, WebKit sandbox, WebView2, actual filesystem-provider or live Colab/model/SSE test was run or claimed. GitHub Actions/Xvfb/container checks do not certify these properties.
+- Existing Restore journal/transaction/application-service components remain outside startup, Wails, GUI and CLI entry points. No Restore UI, startup recovery or new Restore wiring was added. Restore remains disabled pending both host/provider gates.
+- No `main` modification, merge or force-push occurred.
