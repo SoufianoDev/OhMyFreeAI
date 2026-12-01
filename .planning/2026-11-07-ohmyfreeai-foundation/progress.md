@@ -2779,3 +2779,11 @@ The exact code/test head is still not fully CI-verified. In particular, the main
 - Existing Restore journal/transaction/recovery components remain isolated. No new Durable Restore Journal integration, startup recovery, Wails/GUI/CLI Restore entry point or Restore UI was started. Restore remains disabled pending both host/provider gates.
 - No merge, force-push or `main` modification occurred. No production CI was triggered before this checkpoint; the planning update below will be validated by the Markdown-aware Root CI.
 
+## 2026-12-01 14:32 UTC — planning checkpoint Root CI #498 closure
+
+- The Markdown-aware Root CI triggered by planning commit [a06de847](https://github.com/SoufianoDev/OhMyFreeAI/commit/a06de8472d551faa8b908684a0b13807adbdf6a9) completed successfully: [run #46668060682 / run 498](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/46668060682), exact branch `foundation/bootstrap`, exact head `a06de8472d551faa8b908684a0b13807adbdf6a9`.
+- Ubuntu job `142715371765` and Windows job `142715371267` both completed with conclusion `success`; each returned 20 step objects. Ubuntu passed Go vet/tests, `go test -race ./...`, build, Python **27/27**, JavaScript syntax, architecture checks and Markdown links. Windows passed all applicable steps and skipped only the Linux-specific race detector.
+- Fetched both full job logs: Ubuntu **38,123 characters**, Windows **36,878 characters**. Python reported **27 tests** on each OS; the local Markdown checker passed for **48 files** on both. Neither log contained `FAIL`, `##[error]`, fatal/panic or non-zero exit markers.
+- This run validates the two planning files as well as the unchanged code/test tree. No application source or tests changed in commit `a06de847`; no failure required repair.
+- The final checkpoint update to these two planning files is record-only and uses `[skip ci]`; it does not change the tested application or test tree.
+

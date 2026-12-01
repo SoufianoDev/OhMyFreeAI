@@ -6,13 +6,14 @@ Establish the verified architectural, repository, developer-tooling, and applica
 
 ## Next Step
 
-**Latest verified repository checkpoint — 2026-12-01 14:21 UTC:**
+**Latest verified repository checkpoint — 2026-12-01 14:32 UTC:**
 
-- Requested historical Root CI [#42419106009](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/42419106009) is `completed/success` on `foundation/bootstrap`, exact commit `f5396ee592b9b9756779f67aeabd6d7167520c40`. Ubuntu `128543483467` and Windows `128543483323` passed all 18 returned step objects. Complete logs (32,250 and 33,346 characters) were inspected; Go vet/tests/build, Python 15/15, JavaScript syntax and architecture checks passed without failure markers.
-- Latest Root CI is [#45413656706, run 497](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/45413656706) on code/test head `8b498f4d62ee14af5569ccde2aabba1bee20ed68`. Ubuntu `138513900926` and Windows `138513900229` succeeded; Python passed 27/27 on both, Ubuntu race detection passed, and Windows skipped only the Linux-specific race step. Both complete logs were inspected.
+- Requested historical Root CI [#42419106009](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/42419106009) is `completed/success` on `foundation/bootstrap`, exact commit `f5396ee592b9b9756779f67aeabd6d7167520c40`. Ubuntu `128543483467` and Windows `128543483323` passed all 18 returned step objects; complete logs (32,250 and 33,346 characters) were inspected without failure markers.
+- Latest exact-head Root CI is [#46668060682, run 498](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/46668060682) on `a06de8472d551faa8b908684a0b13807adbdf6a9`. Ubuntu `142715371765` and Windows `142715371267` both completed successfully, 2/2. Python passed 27/27 on both; Ubuntu race detection passed; Windows skipped only the Linux-specific race step; the 48-file Markdown link check passed on both. Full logs (38,123 and 36,878 characters) were inspected with no failure markers.
+- Previous code/test Root CI [#45413656706, run 497](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/45413656706) remains green on `8b498f4`. No application source or tests changed between that code/test head and the planning checkpoint.
 - Latest Wails proof [#43975095477](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/43975095477) passed 2/2 on `f009035`: Linux native build/CLI/Xvfb WebView bridge/database reopen passed; Windows native build/CLI passed but Windows GUI/WebView2 was not launched. Linux distro matrix [#43975095377](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/43975095377) passed 8/8 in containers/Xvfb; SQLite driver evaluation [#43975095316](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/43975095316) passed 4/4.
 - CI does not certify the WebKit sandbox: `DESKTOP_BUILD.md` documents that the Xvfb CI child process disables it because hosted/container runners cannot create the required network namespace. Real-host Linux sandbox and Windows WebView2 qualification remain open.
-- Current branch HEAD is `4a3aa48ea1ea2392eb1256754ec034c6a13fee9a`. It is 11 commits ahead / 0 behind the tested Root CI code head; only `progress.md` and `task_plan.md` changed. The Wails/distro code head `f009035` differs from `8b498f4` only in workflows, planning/architecture docs, developer scripts and documentation/host tests; no runtime source changed. Compare with `main`: 1001 ahead / 0 behind.
+- Branch HEAD at the tested checkpoint was `a06de8472d551faa8b908684a0b13807adbdf6a9`. Compare from `8b498f4` reports 12 commits ahead / 0 behind; only `progress.md` and `task_plan.md` changed. Compare from Wails/distro code head `f009035` to `8b498f4` reports only workflow, planning/architecture docs, developer scripts and documentation/host-runbook tests; no runtime source changed. Compare with `main`: 1002 ahead / 0 behind.
 - Re-reviewed StoreController and all 16 tests, Wails composition root, AppService, config, backup and archive-publication drain test. The requested Controller integration is complete; no duplicate implementation is needed.
 - No local test or real-host test was run in this connector-only execution. No desktop host, self-hosted runner or live Google Colab Free runtime is attached.
 
@@ -853,5 +854,16 @@ Code/test commit: [e65497f](https://github.com/SoufianoDev/OhMyFreeAI/commit/e65
 - [ ] Run Linux GNOME/Wayland host qualification with WebKit sandbox enabled and actual application-state filesystem evidence.
 - [ ] Run Windows WebView2/NTFS/ACL host qualification as a normal user.
 - Keep Restore disabled and all journal/recovery components isolated until both host/provider gates pass. No attached desktop host or live Colab Free runtime is available to this execution.
+- No production source changed; no merge, force-push or main modification occurred.
+
+## 2026-12-01 scheduled continuation — Root CI #498 and host gate
+
+- [x] Recheck historical Root CI #42419106009 on exact commit f5396ee; Ubuntu and Windows passed all 18 returned step objects and both full logs were inspected.
+- [x] Run and verify exact-head Root CI #46668060682 on a06de847: Ubuntu and Windows 2/2; Python 27/27 on each OS; Ubuntu race detector passed; Windows skipped only the Linux-specific race step; Markdown links passed for 48 files on both.
+- [x] Re-review StoreController, all 16 tests, Wails/AppService/config/backup shared-lease integration and shutdown drain coverage; implementation remains complete.
+- [x] Reconcile Wails proof (2/2), Linux distro matrix (8/8) and SQLite driver evaluation (4/4), preserving their Xvfb/container/Windows-GUI limitations.
+- [ ] Run Linux GNOME/Wayland host qualification with WebKit sandbox enabled and actual application-state filesystem evidence.
+- [ ] Run Windows WebView2/NTFS/ACL host qualification as a normal user.
+- Keep Restore disabled and journal/recovery components isolated until both host/provider gates pass. No desktop host or live Colab Free runtime is available to this execution.
 - No production source changed; no merge, force-push or main modification occurred.
 
