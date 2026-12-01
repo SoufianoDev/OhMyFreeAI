@@ -6,24 +6,27 @@ Establish the verified architectural, repository, developer-tooling, and applica
 
 ## Next Step
 
-**Latest verified repository checkpoint — 2026-11-30 14:07 UTC:**
+**Latest verified repository checkpoint — 2026-12-01 14:21 UTC:**
 
-- Requested historical Root CI [#42419106009](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/42419106009) is `completed/success` on `foundation/bootstrap`, exact commit `f5396ee592b9b9756779f67aeabd6d7167520c40`. Ubuntu `128543483467` and Windows `128543483323` both passed all 18 returned step objects. Complete logs (32,250 and 33,346 characters) were re-fetched; Go vet/tests/build, JavaScript syntax and architecture checks passed; Python passed 15/15 on each OS; no failure or non-zero exit markers were found.
-- Latest branch Root CI returned by the branch-filtered Actions collection is [#45413656706, run 497](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/45413656706), on code/test head `8b498f4d62ee14af5569ccde2aabba1bee20ed68`, created 2026-11-24T14:24:02Z. Ubuntu `138513900926` and Windows `138513900229` both succeeded. Each returned 20 step objects; Ubuntu race detection passed, Windows skipped only that Linux-specific step, and Python passed 27/27 on both. Full logs (38,137 and 36,961 characters) were inspected without failure markers.
-- Current branch tip is `fa7f55117650c581c97b512304eaae2e7e77ca99`. Compare from tested code/test head `8b498f4` reports 9 commits ahead / 0 behind; only `progress.md` and `task_plan.md` changed. Compare with `main` reports 999 ahead / 0 behind. No production source or tests changed after the tested code head, so no redundant CI run was launched.
-- Re-read StoreController and all 16 tests, Wails composition root, AppService, configuration service, backup archive and archive-publication drain test. The requested integration is already complete: one application-lifetime Wails Controller, AppService retains it, Config Load/Save use shared leases, backup holds its shared lease through archive verification/publication, and shutdown drains/closes through the Controller. No duplicate production implementation is needed.
-- No local test command or real-host test was run in this connector-only continuation. The next gate remains real Linux GNOME/Wayland + WebKit sandbox qualification and Windows WebView2 + fixed-local-NTFS/ACL qualification using `DESKTOP_BUILD.md`. No desktop host, self-hosted runner or live Google Colab Free runtime is attached. GitHub Actions/Xvfb/container checks do not replace host qualification.
+- Requested historical Root CI [#42419106009](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/42419106009) is `completed/success` on `foundation/bootstrap`, exact commit `f5396ee592b9b9756779f67aeabd6d7167520c40`. Ubuntu `128543483467` and Windows `128543483323` passed all 18 returned step objects. Complete logs (32,250 and 33,346 characters) were inspected; Go vet/tests/build, Python 15/15, JavaScript syntax and architecture checks passed without failure markers.
+- Latest Root CI is [#45413656706, run 497](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/45413656706) on code/test head `8b498f4d62ee14af5569ccde2aabba1bee20ed68`. Ubuntu `138513900926` and Windows `138513900229` succeeded; Python passed 27/27 on both, Ubuntu race detection passed, and Windows skipped only the Linux-specific race step. Both complete logs were inspected.
+- Latest Wails proof [#43975095477](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/43975095477) passed 2/2 on `f009035`: Linux native build/CLI/Xvfb WebView bridge/database reopen passed; Windows native build/CLI passed but Windows GUI/WebView2 was not launched. Linux distro matrix [#43975095377](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/43975095377) passed 8/8 in containers/Xvfb; SQLite driver evaluation [#43975095316](https://github.com/SoufianoDev/OhMyFreeAI/actions/runs/43975095316) passed 4/4.
+- CI does not certify the WebKit sandbox: `DESKTOP_BUILD.md` documents that the Xvfb CI child process disables it because hosted/container runners cannot create the required network namespace. Real-host Linux sandbox and Windows WebView2 qualification remain open.
+- Current branch HEAD is `4a3aa48ea1ea2392eb1256754ec034c6a13fee9a`. It is 11 commits ahead / 0 behind the tested Root CI code head; only `progress.md` and `task_plan.md` changed. The Wails/distro code head `f009035` differs from `8b498f4` only in workflows, planning/architecture docs, developer scripts and documentation/host tests; no runtime source changed. Compare with `main`: 1001 ahead / 0 behind.
+- Re-reviewed StoreController and all 16 tests, Wails composition root, AppService, config, backup and archive-publication drain test. The requested Controller integration is complete; no duplicate implementation is needed.
+- No local test or real-host test was run in this connector-only execution. No desktop host, self-hosted runner or live Google Colab Free runtime is attached.
 
 **Next release gate — real-host qualification:**
 
-1. Run the Linux desktop procedure in a normal logged-in GNOME/Wayland session with WebKit sandbox enabled; capture namespaces and Seccomp evidence.
-2. Run the existing Restore/Journal/NoReplace tests on the actual application-state filesystem, preserving artifacts on failure or interruption.
-3. Run Windows qualification as a normal user with WebView2, fixed local NTFS, persistent ACLs and actual state-volume evidence.
+1. Run the Linux procedure in a normal logged-in GNOME/Wayland session with the WebKit sandbox enabled; capture actual WebKit process namespaces and Seccomp evidence.
+2. Run Restore/Journal/NoReplace tests on the actual application-state filesystem and preserve artifacts on failure/interruption.
+3. Run Windows qualification as a normal user with WebView2, fixed local NTFS, persistent ACLs, two GUI launches and actual state-volume tests.
 4. Only after both host/provider gates pass, continue packaging/upgrade/uninstall safety, bounded-ledger export/retention before the 256-record / 1 MiB cap, and live Google Colab Free/model/SSE policy revalidation.
 
-The procedures are in [`DESKTOP_BUILD.md`](../../docs/architecture/DESKTOP_BUILD.md). This connector execution has no attached logged-in Linux or Windows desktop, no self-hosted runner and no live Google Colab Free runtime. No real-host, WebKit sandbox, WebView2, actual filesystem-provider or live Colab/model/SSE test was run or claimed. GitHub Actions/Xvfb/container checks do not certify these properties.
+The procedures are in [`DESKTOP_BUILD.md`](../../docs/architecture/DESKTOP_BUILD.md). This execution has no attached logged-in Linux or Windows desktop, self-hosted runner or live Google Colab Free runtime. No real-host, WebKit sandbox, WebView2, actual filesystem-provider or live Colab/model/SSE test was run or claimed. GitHub Actions/Xvfb/container checks do not certify these properties.
 
 **Safety status:** Existing Restore journal/transaction/recovery components remain isolated and unwired. No new Durable Restore Journal integration, startup recovery, Wails/GUI/CLI Restore entry point or Restore UI was started. Restore remains disabled until both host/provider gates pass. Do not infer release readiness from green CI or proceed past the host/provider gate. Do not merge the development branch wholesale into `main`.
+
 ## 2026-11-20 scheduled follow-up — historical CI and StoreController recheck
 
 - Rechecked historical Root CI `42419106009` on `f5396ee`: Ubuntu and Windows both completed successfully; all 18 steps per job passed and both logs were inspected.
@@ -840,3 +843,15 @@ Code/test commit: [e65497f](https://github.com/SoufianoDev/OhMyFreeAI/commit/e65
 - No logged-in Linux/Windows desktop, self-hosted runner or live Google Colab Free runtime is attached to this execution. No real-host, WebKit sandbox, WebView2, actual filesystem-provider or live Colab/model/SSE test was run or claimed. GitHub Actions/Xvfb/container checks do not certify these properties.
 - Existing Restore journal/transaction/application-service components remain outside startup, Wails, GUI and CLI entry points. No Restore UI, startup recovery or new Restore wiring was added. Restore remains disabled pending both host/provider gates.
 - No `main` modification, merge or force-push occurred.
+
+## 2026-12-01 scheduled continuation — workflow matrix and host gate
+
+- [x] Recheck historical Root CI #42419106009 on exact commit f5396ee; Ubuntu and Windows both passed all 18 returned step objects and their full logs were inspected.
+- [x] Recheck latest branch Root CI #45413656706 on code/test head 8b498f4; both jobs passed, Python 27/27 on each OS, Ubuntu race detection passed and Windows skipped only the Linux-only race step.
+- [x] Inspect latest Wails, Linux distribution and SQLite driver workflow runs: Wails 2/2, distro matrix 8/8, SQLite driver evaluation 4/4. Preserve the distinction between Xvfb/container proof and real-host qualification.
+- [x] Re-review StoreController, its 16 tests, Wails/AppService/config/backup shared-lease integration and shutdown drain coverage; this implementation stage remains complete.
+- [ ] Run Linux GNOME/Wayland host qualification with WebKit sandbox enabled and actual application-state filesystem evidence.
+- [ ] Run Windows WebView2/NTFS/ACL host qualification as a normal user.
+- Keep Restore disabled and all journal/recovery components isolated until both host/provider gates pass. No attached desktop host or live Colab Free runtime is available to this execution.
+- No production source changed; no merge, force-push or main modification occurred.
+
